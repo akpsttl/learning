@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple full-stack CRUD task manager built with FastAPI and vanilla JavaScript.">
+  <title>Task Manager — CRUD App</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-wrapper">
+    <header class="app-header">
+      <h1>Task Manager</h1>
+      <p class="app-subtitle">Create, complete, edit, and delete tasks. Persisted via the API.</p>
+    </header>
+
+    <!-- Status banner: loading / error / success messages -->
+    <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden></div>
+
+    <!-- Create form -->
+    <section class="card create-card" aria-labelledby="create-heading">
+      <h2 id="create-heading" class="section-heading">Add a new task</h2>
+      <form id="create-form" novalidate>
+        <div class="form-field">
+          <label for="create-title">Title <span class="required-mark" aria-hidden="true">*</span></label>
+          <input
+            type="text"
+            id="create-title"
+            name="title"
+            placeholder="e.g. Buy groceries"
+            autocomplete="off"
+            maxlength="200"
+            required
+            aria-required="true"
+          >
+        </div>
+        <div class="form-field">
+          <label for="create-description">Description <span class="optional-mark">(optional)</span></label>
+          <textarea
+            id="create-description"
+            name="description"
+            rows="3"
+            placeholder="Optional details…"
+            maxlength="1000"
+          ></textarea>
+        </div>
+        <button type="submit" id="create-submit" class="btn btn-primary">Add task</button>
+      </form>
+    </section>
+
+    <!-- Item list -->
+    <section class="list-section" aria-labelledby="list-heading">
+      <div class="list-header">
+        <h2 id="list-heading" class="section-heading">Your tasks</h2>
+        <span id="item-count" class="item-count" aria-live="polite"></span>
+      </div>
+
+      <!-- Loading indicator -->
+      <div id="loading-indicator" class="loading-indicator" hidden>
+        <span class="spinner" aria-hidden="true"></span>
+        <span>Loading tasks…</span>
+      </div>
+
+      <!-- Empty state -->
+      <div id="empty-state" class="empty-state" hidden>
+        <p class="empty-title">No tasks yet</p>
+        <p class="empty-hint">Use the form above to add your first task.</p>
+      </div>
+
+      <ul id="item-list" class="item-list" aria-label="Task list"></ul>
+    </section>
+  </div>
+
+  <!-- Edit modal -->
+  <div id="edit-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title" hidden>
+    <div class="modal">
+      <h2 id="edit-modal-title" class="section-heading">Edit task</h2>
+      <form id="edit-form" novalidate>
+        <input type="hidden" id="edit-id" name="id">
+        <div class="form-field">
+          <label for="edit-title">Title <span class="required-mark" aria-hidden="true">*</span></label>
+          <input
+            type="text"
+            id="edit-title"
+            name="title"
+            autocomplete="off"
+            maxlength="200"
+            required
+            aria-required="true"
+          >
+        </div>
+        <div class="form-field">
+          <label for="edit-description">Description <span class="optional-mark">(optional)</span></label>
+          <textarea
+            id="edit-description"
+            name="description"
+            rows="3"
+            maxlength="1000"
+          ></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="edit-cancel" class="btn btn-secondary">Cancel</button>
+          <button type="submit" id="edit-save" class="btn btn-primary">Save changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
